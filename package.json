@@ -1,0 +1,30 @@
+{
+  "name": "nidec-modbus-autobox",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon --watch 'src/**/*.ts' --exec 'ts-node' src/index.ts",
+    "mock": "ts-node src/mock-server.ts",
+    "mock:rtu": "ts-node src/mock-rtu-server.ts /tmp/ttyMockServer",
+    "mock:setup": "chmod +x scripts/setup-mock-rtu.sh && ./scripts/setup-mock-rtu.sh",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "jsmodbus": "^4.0.10",
+    "serialport": "^13.0.0",
+    "winston": "^3.19.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "nodemon": "^3.1.14",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,25 @@
+[Unit]
+Description=Nidec Modbus Autobox Service (Node.js on Debian Bookworm)
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/nidec-modbus-autobox
+ExecStart=/usr/bin/node dist/index.js
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=modbus-autobox
+
+# Recommended: Add permissions to device groups
+SupplementaryGroups=dialout
+
+# Security/Hardware access (optional)
+DeviceAllow=/dev/ttyUSB0 rw
+DeviceAllow=/dev/ttyAMA0 rw
+DeviceAllow=/dev/serial0 rw
+
+[Install]
+WantedBy=multi-user.target
